@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'app_colors.dart';
+import 'screens/about_screen.dart';
 import 'view_models/auth_view_model.dart';
 import 'widgets/movielog_button.dart';
 
@@ -15,6 +16,11 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('내 프로필'),
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           TextButton(
             onPressed: auth.storageCleanupInProgress ? null : auth.logout,
             child: const Text('로그아웃'),

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../core/session/session_guard.dart';
 import '../data/local/movie_genre_preferences.dart';
 import '../data/models/tmdb_movie_dto.dart';
+import '../data/services/app_info_service.dart';
 import '../data/services/favorite_api_service.dart';
 import '../data/services/rating_api_service.dart';
 import '../data/services/sign_up_service.dart';
@@ -14,6 +15,7 @@ import '../main_tab_screen.dart';
 import '../movie_detail_screen.dart';
 import '../movies_screen.dart';
 import '../profile_screen.dart';
+import '../screens/about_screen.dart';
 import '../screens/edit_profile_screen.dart';
 import '../screens/favorites_screen.dart';
 import '../screens/login_screen.dart';
@@ -21,6 +23,7 @@ import '../screens/movie_search_screen.dart';
 import '../screens/my_ratings_screen.dart';
 import '../sign_up_screen.dart';
 import '../start_screen.dart';
+import '../view_models/about_view_model.dart';
 import '../view_models/auth_view_model.dart';
 import '../view_models/favorite_detail_view_model.dart';
 import '../view_models/favorites_view_model.dart';
@@ -112,6 +115,14 @@ GoRouter createAppRouter({
             path: '/my',
             builder: (context, state) => const ProfileScreen(),
             routes: [
+              GoRoute(
+                path: 'about',
+                parentNavigatorKey: root,
+                builder: (_, _) => ChangeNotifierProvider<AboutViewModel>(
+                  create: (_) => AboutViewModel(const AppInfoService())..load(),
+                  child: const AboutScreen(),
+                ),
+              ),
               GoRoute(
                 path: 'ratings',
                 parentNavigatorKey: root,

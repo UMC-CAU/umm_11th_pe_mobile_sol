@@ -18,6 +18,7 @@ import '../data/services/sign_up_service.dart';
 import '../data/services/rating_api_service.dart';
 import '../data/services/tmdb_movie_service.dart';
 import '../router/app_router.dart';
+import '../theme/app_text_styles.dart';
 
 class MovieLogApp extends StatefulWidget {
   const MovieLogApp({
@@ -155,22 +156,9 @@ class _MovieLogAppState extends State<MovieLogApp> {
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
           ),
-          titleLarge: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-            color: AppColors.statisticValue,
-          ),
-          titleMedium: TextStyle(
-            fontSize: 18,
-            height: 1.4,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-          bodyMedium: TextStyle(
-            fontSize: 16,
-            height: 1.5,
-            color: AppColors.textSecondary,
-          ),
+          titleLarge: AppTextStyles.titleLarge,
+          titleMedium: AppTextStyles.titleMedium,
+          bodyMedium: AppTextStyles.bodyMedium,
           labelLarge: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
